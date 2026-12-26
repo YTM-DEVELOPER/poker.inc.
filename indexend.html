@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152d">
+  <meta name="description" content="POKER.INC. — 플레이의 새로운 가능성을 만듭니다.">
+  <title>POKER.INC. | Play Beyond</title>
+  <style>
+    :root{--navy:#07152d;--blue:#2457ff;--cyan:#67e8f9;--ink:#101828;--muted:#667085;--line:#e7ebf2;--paper:#f7f9fc;--white:#fff;--max:1240px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;font-family:Arial,"Noto Sans KR",sans-serif;color:var(--ink);background:#fff;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .header{height:78px;position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(16,24,40,.08)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font-weight:900;letter-spacing:-1.5px;font-size:25px}.logo span{color:var(--blue)}.links{display:none;position:absolute;right:max(24px,calc((100vw - var(--max))/2));top:78px;background:#fff;padding:22px 26px;min-width:220px;border:1px solid var(--line);box-shadow:0 18px 45px rgba(16,24,40,.12);flex-direction:column;align-items:flex-start;gap:18px}.links.open{display:flex}.links a{font-size:13px;font-weight:800;letter-spacing:.08em;color:#344054;transition:.2s}.links a:hover{color:var(--blue)}.menu-btn{display:block;border:0;background:none;font-size:26px;cursor:pointer;color:var(--navy)}
+    .hero{min-height:660px;background:radial-gradient(circle at 78% 35%,rgba(36,87,255,.38),transparent 28%),radial-gradient(circle at 20% 85%,rgba(103,232,249,.15),transparent 25%),linear-gradient(120deg,#061126,#0b1e42 60%,#102c63);color:#fff;position:relative;overflow:hidden;display:flex;align-items:center}.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:580px;height:580px;right:-80px;top:40px}.hero:after{width:420px;height:420px;right:0;top:120px;border-color:rgba(103,232,249,.22)}.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,#000)}.hero-inner{position:relative;z-index:1;padding:100px 0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,100px);line-height:.98;letter-spacing:-.065em;margin:22px 0 26px;max-width:850px}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{font-size:17px;color:#c8d5eb;max-width:540px;margin:0 0 36px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:4px;font-size:13px;font-weight:800;letter-spacing:.04em;border:1px solid transparent;transition:.2s}.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:#1744df;transform:translateY(-2px)}.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}.btn-ghost:hover{background:#fff;color:var(--navy)}.hero-note{position:absolute;right:24px;bottom:30px;color:#9fb0ce;font-size:11px;letter-spacing:.16em}
+    .ticker{overflow:hidden;background:var(--blue);color:#fff;padding:15px 0;white-space:nowrap}.ticker-track{display:inline-block;min-width:200%;animation:marquee 26s linear infinite;font-size:12px;font-weight:800;letter-spacing:.22em}.ticker-track span{margin:0 32px}@keyframes marquee{to{transform:translateX(-50%)}}
+    section{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.kicker{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:.2em}.section-head h2{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.055em;margin:12px 0 0}.section-head p{max-width:390px;color:var(--muted);font-size:14px;margin:0}.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about-visual{min-height:430px;background:linear-gradient(145deg,#0b1b3b,#2457ff);position:relative;overflow:hidden;padding:36px;color:#fff;display:flex;align-items:end}.about-visual:before{content:"P";position:absolute;font-size:430px;line-height:1;font-weight:900;right:8px;top:-80px;color:rgba(255,255,255,.09)}.visual-label{position:relative;z-index:1;font-size:12px;letter-spacing:.18em}.about-copy h3{font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:-.05em;margin:0 0 22px}.about-copy p{color:var(--muted);font-size:15px;margin:0 0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}.stat strong{display:block;font-size:28px;letter-spacing:-.04em}.stat span{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+    .business{background:var(--paper)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;min-height:360px;padding:30px;position:relative;overflow:hidden;border:1px solid #edf0f5;transition:.25s}.card:hover{transform:translateY(-7px);box-shadow:0 20px 50px rgba(16,24,40,.09)}.card-num{font-size:11px;color:var(--blue);font-weight:900;letter-spacing:.15em}.card-art{height:145px;margin:25px 0;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#edf2ff,#e4f8ff);overflow:hidden}.orb{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#2457ff,#68e8f9);box-shadow:22px 16px 0 rgba(36,87,255,.12);position:relative}.orb:after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.7);border-radius:50%}.card:nth-child(2) .card-art{background:linear-gradient(135deg,#e9edff,#f4eaff)}.card:nth-child(2) .orb{border-radius:24px;transform:rotate(45deg);background:linear-gradient(135deg,#6d5dfc,#a78bfa)}.card:nth-child(3) .card-art{background:linear-gradient(135deg,#e3faff,#e8f8f0)}.card:nth-child(3) .orb{border-radius:12px 50% 12px 50%;background:linear-gradient(135deg,#0e9f9a,#67e8f9)}.card h3{font-size:22px;margin:0 0 8px;letter-spacing:-.04em}.card p{font-size:13px;color:var(--muted);margin:0}.arrow{position:absolute;right:28px;bottom:28px;color:var(--blue);font-size:22px}
+    .people{background:var(--navy);color:#fff}.people .section-head p{color:#aab8d0}.people-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}.people-quote{font-size:clamp(30px,4.5vw,54px);line-height:1.18;letter-spacing:-.055em;font-weight:800}.people-quote span{color:var(--cyan)}.people-points{border-top:1px solid rgba(255,255,255,.2)}.people-point{padding:22px 0;border-bottom:1px solid rgba(255,255,255,.2);display:flex;gap:20px}.people-point b{color:var(--cyan);font-size:12px}.people-point div{font-size:14px;color:#d4deef}.news{background:#fff}.news-list{border-top:1px solid var(--line)}.news-item{display:grid;grid-template-columns:130px 1fr 30px;gap:24px;align-items:center;padding:25px 4px;border-bottom:1px solid var(--line)}.news-date{font-size:12px;color:var(--muted)}.news-title{font-size:17px;font-weight:800}.news-tag{display:inline-block;margin-left:12px;font-size:10px;color:var(--blue);font-weight:900;letter-spacing:.08em}.news-arrow{font-size:20px;color:var(--blue)}.csr{background:linear-gradient(120deg,#eef3ff,#f4fbff)}.csr-panel{background:#fff;padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.csr-panel h3{font-size:clamp(28px,4vw,44px);letter-spacing:-.05em;line-height:1.15;margin:0}.csr-panel p{color:var(--muted);font-size:14px;margin:0 0 22px}.contact{background:var(--blue);color:#fff;text-align:center}.contact .kicker{color:#b9d9ff}.contact h2{font-size:clamp(38px,6vw,72px);letter-spacing:-.06em;line-height:1.05;margin:16px 0 20px}.contact p{color:#dce7ff;margin:0 auto 30px;max-width:500px;font-size:14px}.contact .btn{background:#fff;color:var(--blue)}
+    footer{background:#050e20;color:#9aabc7;padding:38px 0}.footer-row{display:flex;justify-content:space-between;gap:24px;align-items:center}.footer-logo{font-size:22px;color:#fff;font-weight:900;letter-spacing:-1px}.footer-small{font-size:11px}.top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:0;background:#fff;color:var(--navy);box-shadow:0 5px 25px rgba(0,0,0,.15);cursor:pointer;z-index:15;font-weight:900;opacity:0;pointer-events:none;transition:.2s}.top.show{opacity:1;pointer-events:auto}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* Header menu and account UI */
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .menu-btn{display:block;border:0;background:transparent;font-size:27px;line-height:1;padding:8px;cursor:pointer;color:var(--navy)}
+    .avatar-btn{width:40px;height:40px;border:0;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;background:#e8e8e8;box-shadow:0 0 0 2px #e5eaf5}
+    .avatar-btn img{width:100%;height:100%;object-fit:cover;display:block}
+    .nav-login{border:0;background:var(--blue);color:white;padding:10px 18px;font-size:12px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+    .auth-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(3,9,24,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px}
+    .auth-backdrop[hidden]{display:none}
+    .auth-panel{position:relative;width:min(100%,430px);max-height:min(90vh,760px);overflow:auto;background:#fff;padding:38px;border-radius:14px;box-shadow:0 30px 100px rgba(0,0,0,.28)}
+    .auth-close{position:absolute;right:17px;top:12px;border:0;background:none;font-size:29px;color:#667085;cursor:pointer}
+    .auth-kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:var(--blue)}
+    .auth-panel h2{font-size:34px;letter-spacing:-.05em;margin:7px 0 2px}
+    .auth-description{font-size:13px;color:var(--muted);margin:0 0 22px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-bottom:22px}
+    .auth-tab{border:0;border-bottom:2px solid transparent;background:white;padding:12px;font-size:12px;font-weight:900;color:#98a2b3;cursor:pointer}
+    .auth-tab.active{color:var(--blue);border-color:var(--blue)}
+    .auth-form{display:grid;gap:14px}
+    .auth-form[hidden],.account-card[hidden]{display:none}
+    .auth-form label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#344054}
+    .auth-form input{width:100%;border:1px solid #d9dfeb;border-radius:6px;padding:12px 13px;font:inherit;font-size:14px;outline:none}
+    .auth-form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(36,87,255,.1)}
+    .auth-submit{border:0;border-radius:6px;background:var(--blue);color:white;padding:14px;font-weight:900;cursor:pointer;margin-top:5px}
+    .auth-submit:disabled{opacity:.55;cursor:not-allowed}
+    .auth-message{min-height:22px;margin-top:13px;font-size:12px;color:#d92d20}
+    .auth-message.success{color:#067647}
+    .auth-footnote{border-top:1px solid var(--line);padding-top:15px;margin:13px 0 0;color:#98a2b3;font-size:10px;line-height:1.6}
+    .account-card{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1px solid var(--line);padding:15px;border-radius:8px}
+    .account-card img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+    .account-card div{display:grid;flex:1;gap:2px}
+    .account-card strong{font-size:14px}.account-card span{font-size:11px;color:var(--muted)}
+    .account-card button{border:1px solid #d0d5dd;background:#fff;border-radius:5px;padding:8px 10px;font-size:11px;cursor:pointer}.avatar-change{display:inline-block;margin-top:5px;color:var(--blue);font-size:11px;font-weight:800;cursor:pointer}
+    @media(max-width:800px){
+      .links{z-index:25;box-shadow:0 14px 25px rgba(16,24,40,.08)}
+      .nav-login{width:100%;text-align:left;padding:12px 0;background:transparent;color:var(--blue)}
+      .auth-panel{padding:30px 24px}
+    }
+
+    @media(max-width:800px){.wrap{width:min(100% - 36px,var(--max))}.header{height:68px}.menu-btn{display:block}.links{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;padding:22px 24px 28px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.links.open{display:flex}.hero{min-height:610px}.hero-inner{padding:85px 0}.hero-note{display:none}section{padding:78px 0}.section-head{display:block;margin-bottom:34px}.section-head p{margin-top:18px}.about,.people-grid,.csr-panel{grid-template-columns:1fr;gap:34px}.about-visual{min-height:300px}.cards{grid-template-columns:1fr}.card{min-height:320px}.people-grid{gap:38px}.csr-panel{padding:30px}.news-item{grid-template-columns:85px 1fr 18px;gap:12px}.news-title{font-size:14px}.news-tag{display:block;margin:5px 0 0}.footer-row{align-items:flex-start;flex-direction:column;gap:12px}}
+
+    /* POKER.INC. cinematic opening loader */
+    body.loading{overflow:hidden}
+    .intro-loader{position:fixed;inset:0;z-index:9999;background:#030407;color:#fff;display:grid;place-items:center;overflow:hidden;opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+    .intro-loader.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-stage{position:relative;width:min(100%,1100px);height:100%;min-height:420px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .loader-rays{position:absolute;left:50%;top:50%;width:min(78vw,850px);height:230px;transform:translate(-50%,-57%);display:flex;align-items:center;justify-content:center;gap:5px;filter:drop-shadow(0 0 18px rgba(31,111,255,.3))}
+    .loader-rays i{display:block;width:3px;height:var(--h);border-radius:8px;background:linear-gradient(to bottom,transparent,#264fff 30%,#55e8ff 55%,#254cff 75%,transparent);opacity:.8;transform:scaleY(.25);animation:rayPulse 1.5s ease-in-out infinite alternate;animation-delay:var(--d)}
+    @keyframes rayPulse{0%{transform:scaleY(.28);opacity:.25}100%{transform:scaleY(1);opacity:.95}}
+    .loader-brand{position:relative;z-index:1;font-size:clamp(27px,6vw,68px);font-weight:900;letter-spacing:.19em;text-indent:.19em;color:#f6f8ff;text-shadow:0 0 22px rgba(70,125,255,.2);opacity:0;transform:translateY(12px);animation:brandReveal .8s .45s ease forwards}
+    .loader-brand .brand-dot{color:#54dcff}
+    @keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
+    .loader-caption{position:absolute;bottom:13%;font-size:9px;letter-spacing:.28em;color:rgba(220,232,255,.65);opacity:0;animation:captionIn .5s 1s ease forwards}
+    @keyframes captionIn{to{opacity:1}}
+    .loader-progress{position:absolute;bottom:calc(13% - 17px);width:112px;height:1px;background:rgba(255,255,255,.16);overflow:hidden}
+    .loader-progress:after{content:"";display:block;width:100%;height:100%;background:linear-gradient(90deg,#2457ff,#65efff);transform:translateX(-100%);animation:loadLine 2.35s .15s cubic-bezier(.65,0,.35,1) forwards;box-shadow:0 0 9px #48dfff}
+    @keyframes loadLine{to{transform:translateX(0)}}
+    .loader-glow{position:absolute;width:min(65vw,650px);height:170px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(27,71,255,.17),transparent 68%);pointer-events:none}
+    @media(prefers-reduced-motion:reduce){.loader-rays i,.loader-brand,.loader-caption,.loader-progress:after{animation:none}.loader-brand,.loader-caption{opacity:1;transform:none}.loader-progress:after{transform:none}}
+
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body class="loading">
+
+  <div class="intro-loader" id="introLoader" role="status" aria-label="POKER.INC. 홈페이지를 불러오는 중">
+    <div class="loader-stage">
+      <div class="loader-glow" aria-hidden="true"></div>
+      <div class="loader-rays" id="loaderRays" aria-hidden="true"></div>
+      <div class="loader-brand" aria-hidden="true">POKER<span class="brand-dot">.</span>INC.</div>
+      <div class="loader-caption">CREATING THE NEXT PLAY EXPERIENCE</div>
+      <div class="loader-progress" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="wrap nav">
+      <a class="logo" href="#home" aria-label="POKER.INC. 홈">POKER<span>.</span>INC.</a>
+      <div class="header-actions">
+        <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+        <button class="avatar-btn" id="avatarBtn" type="button" aria-label="내 계정" hidden>
+          <img src="data:image/webp;base64,UklGRmQDAABXRUJQVlA4IFgDAACQFQCdASqgAKAAPmEwlUekIyIhJJW5OIAMCWlu4XKBxr/SXsw/xePQ7zRLzqZworDGUeQD6kFwrSXbLNE8u2WaJ1ePb/6mcuNgzAtWmtJKwY3xk240ZsH5KlO4vOyUEAi2kJX53U8RCO6ZXn17Tvm6eXZyhKTPF551jeSPb8LsFCK4mG69bUGzJh48HK0S+d8hvCS957PHMkFYHFMZ9D/y9y3wQdfS4vLuXbMurWie3cEW5egAAP7/NAALjfLOtMa9+YzwaFXf8uOXv+wA8/XIcpjVQ8+50FqgFCQM8Ly/KACOTXzibsBCdwDyYbGPsfFuK8WRvDZmcqFcU9daZdTg7S9i6JrNBDBe7CZqhYWG52MvxUhnURRjmMtxjpAFN7/5cGKxURz29lnvPGAb1i/JT3zLPJJAFXvCNP8S4AtWvRSvocXSWr+2wkYOYA8FKV3BemuZMfVq2iGhNVC8jMO1wguSa+mfiTXWyVt+VMDrZKiD2ukuibZXnqju8c0y9sx35vpZU7JmW+qduxYNPrgbb3/qhIp3RolllzXpild3dzhUXCIUVneFgf2aueELYThYxQddLbdThIO2FVDPLrQZPeJqpdI/6uZ4Wchy+spWsN/550Zo3peBxaIm7ZP9lAe0S4LpbZRIn//FdrrRVYcZH8jchIQkey0BntKrBGWxa86zevilOJIJbvj1zZme+5qgA3CA9IAZXuPZO4H1dpthCyLCIowVdngRLkJdHbsAL/6mrp5sKZiQR6NZ1FpkfY5jcmxRpOFW8/1Bfj1+B9jYrE2diIzXeNbrJ06lv199eJK/10Yxe0j34Sh3guIZy1qQJUJf5sbO556dwpimm2AdeEQdZ+RIwZsAcfLV0EfCKvYg6/M8ITqqCGz72ZfPqNJ7I4F2lFpJ0lbXtIvViDzPNx+OD2tJTe9SmZ98kDYUnwItdd0s20f5619xKWaibOI2gGmnSrjidfO0eXmIawrHdQKul7/WQlbFwBMCVARrt+8I00auK1MFLv1VVKEisnAr2fh4Sbe3HNihW4/2MLeRjSpMxiIidUZz4/RHdQE26moKu8xsckWTR7yQcNehXFiJOjoHCuB60ilMotYmLyu6zdBwbp1/Zckc+ZfNONJ0yC8U+zAAAAAA" alt="내 프로필">
+        </button>
+      </div>
+      <nav class="links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#company">COMPANY</a><a href="#business">BUSINESS</a><a href="#people">PEOPLE</a><a href="#news">NEWS</a><a href="#csr">CSR</a>
+        <button class="nav-login" id="loginOpenBtn" type="button">LOGIN</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="auth-backdrop" id="authBackdrop" hidden>
+    <section class="auth-panel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="auth-close" id="authClose" aria-label="닫기">×</button>
+      <div class="auth-kicker">POKER.INC. ACCOUNT</div>
+      <h2 id="authTitle">LOGIN</h2>
+      <p class="auth-description" id="authDescription">계정에 로그인하세요.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" type="button">LOGIN</button>
+        <button class="auth-tab" id="registerTab" type="button">SIGN UP</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>아이디<input id="loginId" autocomplete="username" required maxlength="20" placeholder="아이디 입력"></label>
+        <label>비밀번호<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="비밀번호 입력"></label>
+        <button class="auth-submit" type="submit">로그인</button>
+      </form>
+      <form id="registerForm" class="auth-form" hidden>
+        <label>아이디<input id="registerId" autocomplete="username" required minlength="4" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="영문·숫자·_ (4~20자)"></label>
+        <label>닉네임<input id="registerNickname" required minlength="2" maxlength="16" placeholder="닉네임 (2~16자)"></label>
+        <label>이메일<input id="registerEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>비밀번호<input id="registerPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="8자 이상"></label>
+        <label>비밀번호 확인<input id="registerPasswordConfirm" type="password" autocomplete="new-password" required minlength="8" placeholder="비밀번호 다시 입력"></label>
+        <button class="auth-submit" type="submit">회원가입</button>
+      </form>
+      <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+      <div class="account-card" id="accountCard" hidden>
+        <img id="accountAvatar" src="data:image/webp;base64,UklGRmQDAABXRUJQVlA4IFgDAACQFQCdASqgAKAAPmEwlUekIyIhJJW5OIAMCWlu4XKBxr/SXsw/xePQ7zRLzqZworDGUeQD6kFwrSXbLNE8u2WaJ1ePb/6mcuNgzAtWmtJKwY3xk240ZsH5KlO4vOyUEAi2kJX53U8RCO6ZXn17Tvm6eXZyhKTPF551jeSPb8LsFCK4mG69bUGzJh48HK0S+d8hvCS957PHMkFYHFMZ9D/y9y3wQdfS4vLuXbMurWie3cEW5egAAP7/NAALjfLOtMa9+YzwaFXf8uOXv+wA8/XIcpjVQ8+50FqgFCQM8Ly/KACOTXzibsBCdwDyYbGPsfFuK8WRvDZmcqFcU9daZdTg7S9i6JrNBDBe7CZqhYWG52MvxUhnURRjmMtxjpAFN7/5cGKxURz29lnvPGAb1i/JT3zLPJJAFXvCNP8S4AtWvRSvocXSWr+2wkYOYA8FKV3BemuZMfVq2iGhNVC8jMO1wguSa+mfiTXWyVt+VMDrZKiD2ukuibZXnqju8c0y9sx35vpZU7JmW+qduxYNPrgbb3/qhIp3RolllzXpild3dzhUXCIUVneFgf2aueELYThYxQddLbdThIO2FVDPLrQZPeJqpdI/6uZ4Wchy+spWsN/550Zo3peBxaIm7ZP9lAe0S4LpbZRIn//FdrrRVYcZH8jchIQkey0BntKrBGWxa86zevilOJIJbvj1zZme+5qgA3CA9IAZXuPZO4H1dpthCyLCIowVdngRLkJdHbsAL/6mrp5sKZiQR6NZ1FpkfY5jcmxRpOFW8/1Bfj1+B9jYrE2diIzXeNbrJ06lv199eJK/10Yxe0j34Sh3guIZy1qQJUJf5sbO556dwpimm2AdeEQdZ+RIwZsAcfLV0EfCKvYg6/M8ITqqCGz72ZfPqNJ7I4F2lFpJ0lbXtIvViDzPNx+OD2tJTe9SmZ98kDYUnwItdd0s20f5619xKWaibOI2gGmnSrjidfO0eXmIawrHdQKul7/WQlbFwBMCVARrt+8I00auK1MFLv1VVKEisnAr2fh4Sbe3HNihW4/2MLeRjSpMxiIidUZz4/RHdQE26moKu8xsckWTR7yQcNehXFiJOjoHCuB60ilMotYmLyu6zdBwbp1/Zckc+ZfNONJ0yC8U+zAAAAAA" alt="프로필 이미지">
+        <div><strong id="accountNickname"></strong><span id="accountRole"></span><label class="avatar-change" for="avatarFile">프로필 사진 변경</label><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div>
+        <button id="logoutBtn" type="button">로그아웃</button>
+      </div>
+      <p class="auth-footnote">※ 현재 버전은 브라우저 내 저장 방식의 시제품입니다. 실제 서비스 공개 전 서버 인증으로 교체해야 합니다.</p>
+    </section>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div>
+      <div class="wrap hero-inner">
+        <div class="eyebrow">POKER.INC. · PLAY BEYOND</div>
+        <h1>PLAY<br><em>BEYOND</em><br>LIMITS.</h1>
+        <p>우리는 게임이 가진 무한한 가능성을 믿습니다. 새로운 경험과 기술로 플레이의 다음 장면을 만들어갑니다.</p>
+        <div class="actions"><a class="btn btn-primary" href="#company">회사 소개 보기 ↗</a><a class="btn btn-ghost" href="#business">사업 영역 알아보기</a></div>
+      </div>
+      <div class="hero-note">CREATIVE · TECHNOLOGY · PLAY</div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>CREATE NEW WORLDS</span>✳<span>PLAY WITHOUT LIMITS</span>✳<span>BUILD THE FUTURE</span>✳<span>CREATE NEW WORLDS</span>✳<span>PLAY WITHOUT LIMITS</span>✳<span>BUILD THE FUTURE</span>✳</div></div>
+    <section id="company">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="kicker">01 — COMPANY</div><h2>게임을 넘어,<br>가능성을 만듭니다.</h2></div><p>POKER.INC.는 창의적인 아이디어와 기술을 연결해 사람들에게 오래 기억될 플레이 경험을 만드는 것을 지향합니다.</p></div>
+        <div class="about">
+          <div class="about-visual reveal"><div class="visual-label">POKER.INC. / OUR IDENTITY</div></div>
+          <div class="about-copy reveal"><h3>상상하는 모든 순간이<br>새로운 시작이 되도록.</h3><p>우리는 플레이어의 시선에서 생각하고, 더 나은 경험을 위해 끊임없이 실험합니다. 다양한 장르와 플랫폼을 탐구하며 게임의 새로운 가능성을 찾아갑니다.</p><p>작은 디테일에도 진심을 담아, 누구나 자신만의 이야기를 만들어갈 수 있는 세계를 지향합니다.</p>
+            <div class="stats"><div class="stat"><strong>01</strong><span>CREATIVE MIND</span></div><div class="stat"><strong>∞</strong><span>NEW POSSIBILITIES</span></div><div class="stat"><strong>ONE</strong><span>TEAM SPIRIT</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="business" id="business">
+      <div class="wrap"><div class="section-head reveal"><div><div class="kicker">02 — BUSINESS</div><h2>우리가 만드는<br>플레이의 영역.</h2></div><p>기획부터 개발, 운영까지. 플레이어가 만나는 모든 순간을 더 특별하게 만들기 위해 다양한 영역에 도전합니다.</p></div>
+        <div class="cards">
+          <article class="card reveal"><div class="card-num">01 / GAME STUDIO</div><div class="card-art"><div class="orb"></div></div><h3>GAME DEVELOPMENT</h3><p>독창적인 세계관과 탄탄한 플레이 경험을 갖춘 게임을 만듭니다.</p><div class="arrow">↗</div></article>
+          <article class="card reveal"><div class="card-num">02 / DIGITAL PLATFORM</div><div class="card-art"><div class="orb"></div></div><h3>DIGITAL EXPERIENCE</h3><p>기술과 콘텐츠를 연결해 새로운 디지털 경험을 탐구합니다.</p><div class="arrow">↗</div></article>
+          <article class="card reveal"><div class="card-num">03 / LIVE SERVICE</div><div class="card-art"><div class="orb"></div></div><h3>LIVE & COMMUNITY</h3><p>플레이어와 꾸준히 소통하며 함께 성장하는 서비스를 지향합니다.</p><div class="arrow">↗</div></article>
+        </div>
+      </div>
+    </section>
+    <section class="people" id="people">
+      <div class="wrap"><div class="section-head reveal"><div><div class="kicker">03 — PEOPLE</div><h2>좋은 게임은<br>좋은 사람에게서.</h2></div><p>서로 다른 재능과 관점이 모여 더 큰 가능성을 만듭니다.</p></div>
+        <div class="people-grid"><div class="people-quote reveal">호기심을 잃지 않고,<br><span>함께 도전하며,</span><br>끝까지 만들어갑니다.</div><div class="people-points reveal"><div class="people-point"><b>01</b><div><strong>자율과 책임</strong><br>스스로 생각하고 주도적으로 실행합니다.</div></div><div class="people-point"><b>02</b><div><strong>열린 협업</strong><br>다양한 의견을 존중하며 함께 답을 찾습니다.</div></div><div class="people-point"><b>03</b><div><strong>끊임없는 성장</strong><br>실패를 배움으로 바꾸며 앞으로 나아갑니다.</div></div></div></div>
+      </div>
+    </section>
+    <section class="news" id="news"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">04 — NEWS</div><h2>POKER.INC. 소식</h2></div><p>새로운 도전과 업데이트를 전합니다. 아래 항목은 사이트 디자인을 위한 예시 콘텐츠입니다.</p></div>
+      <div class="news-list reveal"><a class="news-item" href="#contact"><div class="news-date">2026. 12. 01</div><div class="news-title">POKER.INC. 브랜드 페이지 오픈 <span class="news-tag">NOTICE</span></div><div class="news-arrow">↗</div></a><a class="news-item" href="#contact"><div class="news-date">2026. 11. 18</div><div class="news-title">새로운 플레이 경험을 위한 도전 <span class="news-tag">INSIDE</span></div><div class="news-arrow">↗</div></a><a class="news-item" href="#contact"><div class="news-date">2026. 10. 30</div><div class="news-title">함께 성장할 동료를 기다립니다 <span class="news-tag">CAREERS</span></div><div class="news-arrow">↗</div></a></div>
+    </div></section>
+    <section class="csr" id="csr"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">05 — CSR</div><h2>더 나은 플레이,<br>더 나은 내일.</h2></div><p>우리가 만드는 즐거움이 더 넓은 세상과 긍정적으로 연결될 수 있도록 고민합니다.</p></div>
+      <div class="csr-panel reveal"><h3>책임 있는 기술과<br>건강한 게임 문화.</h3><div><p>모두가 안전하고 즐겁게 참여할 수 있는 환경, 지속 가능한 창작 생태계, 그리고 지역사회와 함께하는 성장을 중요하게 생각합니다.</p><a class="btn btn-primary" href="#contact">함께 이야기하기 ↗</a></div></div>
+    </div></section>
+    <section class="contact" id="contact"><div class="wrap reveal"><div class="kicker">LET'S CREATE SOMETHING NEW</div><h2>READY TO<br>PLAY BEYOND?</h2><p>새로운 아이디어와 협업 제안을 기다립니다.<br>POKER.INC.와 함께 다음 가능성을 만들어보세요.</p><a class="btn" href="mailto:contact@poker.inc">CONTACT US ↗</a></div></section>
+  </main>
+  <footer><div class="wrap footer-row"><div class="footer-logo">POKER.INC.</div><div class="footer-small">© 2026 POKER.INC. ALL RIGHTS RESERVED.</div><div class="footer-small">본 페이지는 브랜드 콘셉트 시안입니다.</div></div></footer>
+  <button class="top" id="topBtn" aria-label="맨 위로">↑</button>
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzmOpsy-HVQENFXDZyObH_Q--NUSLzlYb2YKIs3ZG-z6sdINd_sxbRHymIONAmoHXJtaA/exec';
+
+    (function(){
+
+      // Show the branded opening sequence once whenever the page is entered.
+      const introLoader=document.getElementById('introLoader');
+      if(introLoader){
+        const rays=document.getElementById('loaderRays');
+        if(rays){
+          const count=104;
+          for(let i=0;i<count;i++){
+            const bar=document.createElement('i');
+            const center=Math.abs(i-(count-1)/2)/((count-1)/2);
+            const height=28+Math.round((1-center)*142);
+            bar.style.setProperty('--h',height+'px');
+            bar.style.setProperty('--d',(-Math.random()*1.5)+'s');
+            rays.appendChild(bar);
+          }
+        }
+        const finishIntro=function(){
+          introLoader.classList.add('is-leaving');
+          document.body.classList.remove('loading');
+          window.setTimeout(function(){introLoader.remove();},850);
+        };
+        window.setTimeout(finishIntro,2850);
+        introLoader.addEventListener('click',finishIntro,{once:true});
+      }
+
+      const menuBtn=document.getElementById('menuBtn');
+      const navLinks=document.getElementById('navLinks');
+      const topBtn=document.getElementById('topBtn');
+      if(menuBtn&&navLinks){
+        menuBtn.addEventListener('click',function(){
+          const opened=navLinks.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded',String(opened));
+          menuBtn.textContent=opened?'×':'☰';
+        });
+        navLinks.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';});});
+      }
+
+      // Local prototype authentication. Production login must be implemented on a server.
+      const authBackdrop=document.getElementById('authBackdrop');
+      const authClose=document.getElementById('authClose');
+      const loginOpenBtn=document.getElementById('loginOpenBtn');
+      const avatarBtn=document.getElementById('avatarBtn');
+      const loginTab=document.getElementById('loginTab');
+      const registerTab=document.getElementById('registerTab');
+      const loginForm=document.getElementById('loginForm');
+      const registerForm=document.getElementById('registerForm');
+      const authTitle=document.getElementById('authTitle');
+      const authDescription=document.getElementById('authDescription');
+      const authMessage=document.getElementById('authMessage');
+      const accountCard=document.getElementById('accountCard');
+      const accountNickname=document.getElementById('accountNickname');
+      const accountRole=document.getElementById('accountRole');
+      const accountAvatar=document.getElementById('accountAvatar');
+      const avatarFile=document.getElementById('avatarFile');
+      const DEFAULT_AVATAR='data:image/webp;base64,UklGRmQDAABXRUJQVlA4IFgDAACQFQCdASqgAKAAPmEwlUekIyIhJJW5OIAMCWlu4XKBxr/SXsw/xePQ7zRLzqZworDGUeQD6kFwrSXbLNE8u2WaJ1ePb/6mcuNgzAtWmtJKwY3xk240ZsH5KlO4vOyUEAi2kJX53U8RCO6ZXn17Tvm6eXZyhKTPF551jeSPb8LsFCK4mG69bUGzJh48HK0S+d8hvCS957PHMkFYHFMZ9D/y9y3wQdfS4vLuXbMurWie3cEW5egAAP7/NAALjfLOtMa9+YzwaFXf8uOXv+wA8/XIcpjVQ8+50FqgFCQM8Ly/KACOTXzibsBCdwDyYbGPsfFuK8WRvDZmcqFcU9daZdTg7S9i6JrNBDBe7CZqhYWG52MvxUhnURRjmMtxjpAFN7/5cGKxURz29lnvPGAb1i/JT3zLPJJAFXvCNP8S4AtWvRSvocXSWr+2wkYOYA8FKV3BemuZMfVq2iGhNVC8jMO1wguSa+mfiTXWyVt+VMDrZKiD2ukuibZXnqju8c0y9sx35vpZU7JmW+qduxYNPrgbb3/qhIp3RolllzXpild3dzhUXCIUVneFgf2aueELYThYxQddLbdThIO2FVDPLrQZPeJqpdI/6uZ4Wchy+spWsN/550Zo3peBxaIm7ZP9lAe0S4LpbZRIn//FdrrRVYcZH8jchIQkey0BntKrBGWxa86zevilOJIJbvj1zZme+5qgA3CA9IAZXuPZO4H1dpthCyLCIowVdngRLkJdHbsAL/6mrp5sKZiQR6NZ1FpkfY5jcmxRpOFW8/1Bfj1+B9jYrE2diIzXeNbrJ06lv199eJK/10Yxe0j34Sh3guIZy1qQJUJf5sbO556dwpimm2AdeEQdZ+RIwZsAcfLV0EfCKvYg6/M8ITqqCGz72ZfPqNJ7I4F2lFpJ0lbXtIvViDzPNx+OD2tJTe9SmZ98kDYUnwItdd0s20f5619xKWaibOI2gGmnSrjidfO0eXmIawrHdQKul7/WQlbFwBMCVARrt+8I00auK1MFLv1VVKEisnAr2fh4Sbe3HNihW4/2MLeRjSpMxiIidUZz4/RHdQE26moKu8xsckWTR7yQcNehXFiJOjoHCuB60ilMotYmLyu6zdBwbp1/Zckc+ZfNONJ0yC8U+zAAAAAA';
+      const accountStoreKey='poker_inc_accounts_v1';
+      const sessionKey='poker_inc_session_v1';
+      const reservedNames=['admin','administrator','관리자','운영자','운영진','staff','moderator','mod','owner','official','pokerinc','poker.inc','포커관리자','포커운영자'];
+      const reservedPattern=/(관리자|운영자|운영진|스태프|공식|admin|administrator|moderator|moderation|owner|staff|poker\\s*inc)/i;
+      function accounts(){try{return JSON.parse(localStorage.getItem(accountStoreKey)||'[]')}catch(e){return []}}
+      function saveAccounts(list){localStorage.setItem(accountStoreKey,JSON.stringify(list))}
+      function avatarFor(a){return a&&a.avatarData? a.avatarData:DEFAULT_AVATAR;}
+      function renderAvatar(a){const src=avatarFor(a);avatarBtn.querySelector('img').src=src;accountAvatar.src=src;}
+      async function digest(value){
+        if(!window.crypto||!crypto.subtle) throw new Error('이 브라우저에서는 안전한 암호화 기능을 사용할 수 없습니다. https 또는 localhost에서 실행해 주세요.');
+        const bytes=new TextEncoder().encode(value);
+        const hash=await crypto.subtle.digest('SHA-256',bytes);
+        return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
+      }
+      function message(text,success){authMessage.textContent=text;authMessage.className='auth-message'+(success?' success':'')}
+      function setTab(which){
+        const isLogin=which==='login';
+        loginTab.classList.toggle('active',isLogin);registerTab.classList.toggle('active',!isLogin);
+        loginForm.hidden=!isLogin;registerForm.hidden=isLogin;
+        accountCard.hidden=true;authTitle.textContent=isLogin?'LOGIN':'SIGN UP';
+        authDescription.textContent=isLogin?'계정에 로그인하세요.':'새 POKER.INC. 계정을 만드세요.';
+        message('');
+      }
+      function showAuth(which){
+        authBackdrop.hidden=false;
+        const logged=localStorage.getItem(sessionKey);
+        if(logged){
+          const a=accounts().find(x=>x.id===logged);
+          if(a){loginForm.hidden=true;registerForm.hidden=true;loginTab.classList.remove('active');registerTab.classList.remove('active');authTitle.textContent='MY ACCOUNT';authDescription.textContent='로그인된 계정 정보';accountCard.hidden=false;accountNickname.textContent=a.nickname;accountRole.textContent=a.role==='admin'?'ADMINISTRATOR':(a.email||'MEMBER');renderAvatar(a);message('현재 로그인되어 있습니다.',true);return;}
+        }
+        setTab(which||'login');
+      }
+      function closeAuth(){authBackdrop.hidden=true}
+      loginOpenBtn.addEventListener('click',()=>showAuth('login'));
+      avatarBtn.addEventListener('click',()=>showAuth('login'));
+      authClose.addEventListener('click',closeAuth);
+      authBackdrop.addEventListener('click',e=>{if(e.target===authBackdrop)closeAuth()});
+      loginTab.addEventListener('click',()=>setTab('login'));
+      registerTab.addEventListener('click',()=>setTab('register'));
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!authBackdrop.hidden)closeAuth()});
+      function syncSession(){
+        const id=localStorage.getItem(sessionKey);
+        avatarBtn.hidden=!id;
+        loginOpenBtn.textContent=id?'MY ACCOUNT':'LOGIN';
+      }
+      loginForm.addEventListener('submit',async e=>{
+        e.preventDefault();
+        const id=document.getElementById('loginId').value.trim();
+        const pw=document.getElementById('loginPassword').value;
+        try{
+          // Admin credential is a local demo credential, not secure for a public website.
+          if(id==='Admin' && pw==='zxcv@!12345'){
+            localStorage.setItem(sessionKey,'Admin');
+            if(!accounts().some(a=>a.id==='Admin')){const list=accounts();list.push({id:'Admin',nickname:'Administrator',role:'admin',passwordHash:'managed-outside-demo'});saveAccounts(list)}
+            syncSession();showAuth('login');message('관리자 로그인 성공',true);return;
+          }
+          const a=accounts().find(x=>x.id.toLowerCase()===id.toLowerCase());
+          if(!a||a.passwordHash!==await digest(pw)){message('아이디 또는 비밀번호가 올바르지 않습니다.');return}
+          localStorage.setItem(sessionKey,a.id);syncSession();showAuth('login');message('로그인되었습니다.',true);
+        }catch(err){message(err.message||'로그인 중 오류가 발생했습니다.')}
+      });
+      registerForm.addEventListener('submit',async e=>{
+        e.preventDefault();
+        const id=document.getElementById('registerId').value.trim();
+        const nick=document.getElementById('registerNickname').value.trim();
+        const pw=document.getElementById('registerPassword').value;
+        const confirm=document.getElementById('registerPasswordConfirm').value;
+        const email=document.getElementById('registerEmail').value.trim().toLowerCase();
+        if(!/^[A-Za-z0-9_]{4,20}$/.test(id)){message('아이디는 영문, 숫자, 밑줄로 4~20자 입력해 주세요.');return}
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message('올바른 이메일 주소를 입력해 주세요.');return}
+        if(reservedNames.includes(nick.toLowerCase())||reservedPattern.test(nick)){message('관리자·운영자 또는 공식 계정으로 오인될 수 있는 닉네임은 사용할 수 없습니다.');return}
+        if(nick.length<2||nick.length>16){message('닉네임은 2~16자로 입력해 주세요.');return}
+        if(pw.length<8){message('비밀번호는 8자 이상이어야 합니다.');return}
+        if(pw!==confirm){message('비밀번호 확인이 일치하지 않습니다.');return}
+        const submitBtn=registerForm.querySelector('button[type="submit"]');
+        if(submitBtn&&submitBtn.disabled)return;
+        if(submitBtn)submitBtn.disabled = true;
+        try{
+          const list=accounts();
+          if(list.some(a=>a.id.toLowerCase()===id.toLowerCase())){message('이미 사용 중인 아이디입니다. 다른 아이디를 선택해 주세요.');return}
+          if(list.some(a=>a.nickname.toLowerCase()===nick.toLowerCase())){message('이미 사용 중인 닉네임입니다.');return}
+          if(list.some(a=>a.email&&a.email.toLowerCase()===email)){message('이미 가입된 이메일입니다.');return}
+          list.push({id,nickname:nick,email,role:'member',avatarData:null,passwordHash:await digest(pw)});
+          saveAccounts(list);registerForm.reset();setTab('login');
+          document.getElementById('loginId').value=id;
+          const appsScriptUrl=(typeof APPS_SCRIPT_URL==='string'?APPS_SCRIPT_URL.trim():'');
+          if(!appsScriptUrl||appsScriptUrl.startsWith('YOUR_')){
+            message('회원가입이 완료되었습니다. 로그인해 주세요. (Apps Script URL을 입력하면 Gmail 환영 메일이 자동 발송됩니다.)',true);
+            return;
+          }
+          message('회원가입이 완료되었습니다. 로그인해 주세요. (Gmail 환영 메일을 보내는 중입니다...)',true);
+          try{
+            await fetch(appsScriptUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ email, nickname: nick, userId: id, siteName: 'POKER.INC.' }) });
+            message('회원가입이 완료되었습니다. 로그인해 주세요. (Gmail 환영 메일 발송을 요청했습니다. 받은편지함을 확인해 주세요.)',true);
+          }catch(mailErr){
+            console.warn('가입 환영 메일 발송 요청 실패:',mailErr);
+            message('회원가입은 완료되었습니다. 로그인해 주세요. (Gmail 환영 메일 발송 요청에 실패했습니다. Apps Script URL과 배포 설정을 확인해 주세요.)');
+          }
+        }catch(err){message(err.message||'회원가입 중 오류가 발생했습니다.')}
+        finally{
+          if(submitBtn)submitBtn.disabled = false;
+        }
+      });
+      avatarFile.addEventListener('change',async()=>{const file=avatarFile.files&&avatarFile.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){message('PNG, JPG, WEBP 이미지만 선택할 수 있습니다.');return}if(file.size>2*1024*1024){message('프로필 사진은 2MB 이하로 선택해 주세요.');return}const id=localStorage.getItem(sessionKey);const list=accounts();const a=list.find(x=>x.id===id);if(!a){message('로그인 상태를 확인해 주세요.');return}try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)});a.avatarData=data;saveAccounts(list);renderAvatar(a);message('프로필 사진을 변경했습니다.',true)}catch(err){message('사진을 읽지 못했습니다. 다시 시도해 주세요.')}finally{avatarFile.value=''}});
+      document.getElementById('logoutBtn').addEventListener('click',()=>{localStorage.removeItem(sessionKey);syncSession();closeAuth();});
+      syncSession();
+
+      const revealItems=document.querySelectorAll('.reveal');
+      if('IntersectionObserver' in window){
+        const observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.12});
+        revealItems.forEach(function(item){observer.observe(item);});
+      }else{revealItems.forEach(function(item){item.classList.add('visible');});}
+      function updateTop(){if(topBtn)topBtn.classList.toggle('show',window.scrollY>500);}
+      window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+      if(topBtn)topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+    })();
+  </script>
+</body>
+</html>
